@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+
+<title>🎬 Nao Satsuki</title>
+<meta name="description" content="Tonton video terbaru dan video lainnya.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="🎬 Nao Satsuki">
+<meta property="og:description" content="Tonton video terbaru dan video lainnya.">
+<meta property="og:image" content="https://jpcdn.it/img/1bc740750a11fbd3a312ca5a8d6bd4e6.jpg">
+<meta property="og:image:alt" content="🎬 Nao Satsuki">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="🎬 Nao Satsuki">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎬 Nao Satsuki">
+<meta name="twitter:description" content="Tonton video terbaru dan video lainnya.">
+<meta name="twitter:image" content="https://jpcdn.it/img/1bc740750a11fbd3a312ca5a8d6bd4e6.jpg">
+
+<style>
+:root{
+ --bg:#090909;
+ --panel:#171717;
+ --panel2:#202020;
+ --text:#f5f5f5;
+ --muted:#a5a5a5;
+ --line:#303030;
+ --accent:#ff9000;
+ --accent2:#ffb000
+}
+
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0
+}
+
+html{
+ background:var(--bg);
+ scroll-behavior:smooth
+}
+
+body{
+ min-height:100vh;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif
+}
+
+button{font:inherit}
+
+.topbar{
+ height:64px;
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:#101010;
+ border-bottom:1px solid #292929;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 max(16px,calc((100% - 1200px)/2))
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ font-size:22px;
+ font-weight:900;
+ letter-spacing:-.7px
+}
+
+.brand-mark{
+ background:var(--accent);
+ color:#111;
+ border-radius:5px;
+ padding:5px 9px;
+ font-size:18px
+}
+
+.brand-name span{color:var(--accent)}
+
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:9px
+}
+
+.language-switch{
+ display:flex;
+ gap:3px;
+ padding:4px;
+ background:#242424;
+ border-radius:7px
+}
+
+.lang-btn,.share-top{
+ border:0;
+ color:#eee;
+ background:transparent;
+ cursor:pointer
+}
+
+.lang-btn{
+ padding:7px 9px;
+ border-radius:5px;
+ font-size:11px;
+ font-weight:800
+}
+
+.lang-btn.active{
+ background:var(--accent);
+ color:#111
+}
+
+.share-top{
+ width:36px;
+ height:36px;
+ border:1px solid #393939;
+ border-radius:7px;
+ font-size:20px
+}
+
+main{
+ max-width:1200px;
+ margin:auto;
+ padding:20px 16px 45px
+}
+
+.section-heading{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:22px 0 13px;
+ font-size:20px;
+ font-weight:800
+}
+
+.section-heading:before{
+ content:"";
+ width:5px;
+ height:22px;
+ background:var(--accent);
+ border-radius:3px
+}
+
+.player-layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 270px;
+ gap:17px;
+ align-items:start
+}
+
+.player-column{min-width:0}
+
+.player-shell{
+ position:relative;
+ overflow:hidden;
+ background:#000;
+ border:1px solid #333;
+ border-radius:9px
+}
+
+.player-shell video{
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ object-fit:contain;
+ background:#000
+}
+
+.video-top-gradient{
+ position:absolute;
+ inset:0 0 auto;
+ height:90px;
+ background:linear-gradient(#0009,transparent);
+ pointer-events:none
+}
+
+.player-badge{
+ position:absolute;
+ top:12px;
+ left:12px;
+ z-index:3;
+ background:#111c;
+ color:#fff;
+ border:1px solid #ffffff30;
+ border-radius:4px;
+ padding:6px 9px;
+ font-size:11px;
+ font-weight:bold;
+ pointer-events:none
+}
+
+.center-play-btn{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ z-index:10;
+ width:66px;
+ height:66px;
+ border:2px solid #fff;
+ border-radius:50%;
+ color:#111;
+ background:#ff9d00eF;
+ font-size:27px;
+ cursor:pointer
+}
+
+.center-play-btn.hidden{
+ opacity:0;
+ pointer-events:none
+}
+
+.controls{
+ position:absolute;
+ left:10px;
+ right:10px;
+ bottom:10px;
+ z-index:12;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ transition:opacity .2s
+}
+
+.player-shell.controls-hidden .controls{
+ opacity:0;
+ pointer-events:none
+}
+
+.ctrl{
+ width:36px;
+ height:34px;
+ flex:none;
+ border:1px solid #ffffff30;
+ border-radius:5px;
+ color:#fff;
+ background:#111c;
+ cursor:pointer
+}
+
+.progress{
+ height:5px;
+ flex:1;
+ min-width:20px;
+ background:#ffffff55;
+ border-radius:9px;
+ overflow:hidden;
+ cursor:pointer
+}
+
+.progress-fill{
+ height:100%;
+ width:0;
+ background:var(--accent)
+}
+
+.time{
+ font-size:11px;
+ min-width:76px;
+ text-align:center;
+ white-space:nowrap;
+ color:#fff
+}
+
+.continue-overlay{
+ position:absolute;
+ inset:0;
+ z-index:20;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+ background:#000c;
+ backdrop-filter:blur(5px)
+}
+
+.continue-overlay.show{display:flex}
+
+.continue-box{
+ width:min(500px,94%);
+ padding:30px 24px;
+ text-align:center;
+ background:#1b1b1b;
+ border:1px solid #444;
+ border-radius:12px;
+ box-shadow:0 15px 50px #000b
+}
+
+.ad-icon{
+ font-size:30px;
+ color:var(--accent);
+ margin-bottom:10px
+}
+
+.continue-box h2{font-size:23px}
+
+.continue-box p{
+ margin:10px 0 19px;
+ color:#bbb;
+ font-size:13px;
+ line-height:1.6
+}
+
+.ad-button{
+ display:block;
+ padding:15px 16px;
+ background:var(--accent);
+ color:#111;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:900;
+ border-radius:6px
+}
+
+.small-note{
+ margin-top:10px;
+ color:#999;
+ font-size:10px
+}
+
+.info{padding:14px 2px 0}
+
+.title{
+ font-size:23px;
+ line-height:1.3;
+ font-weight:800
+}
+
+.meta{
+ margin-top:6px;
+ color:#aaa;
+ font-size:13px;
+ line-height:1.5
+}
+
+.side-panel{
+ background:#171717;
+ border:1px solid #303030;
+ border-radius:8px;
+ padding:13px
+}
+
+.side-panel h3{
+ font-size:14px;
+ margin-bottom:12px
+}
+
+.side-item{
+ display:flex;
+ gap:9px;
+ margin-bottom:12px;
+ align-items:center
+}
+
+.side-thumb{
+ width:105px;
+ aspect-ratio:16/9;
+ flex:none;
+ position:relative;
+ overflow:hidden;
+ background:#292929;
+ border-radius:5px
+}
+
+.side-thumb img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block
+}
+
+.side-thumb .thumb-fallback{
+ position:absolute;
+ inset:0;
+ display:grid;
+ place-items:center;
+ color:#ffad25;
+ font-size:23px;
+ background:linear-gradient(135deg,#292929,#111)
+}
+
+.side-item-text{
+ font-size:12px;
+ font-weight:700;
+ line-height:1.4
+}
+
+.side-item-text small{
+ display:block;
+ color:#999;
+ font-weight:400;
+ margin-top:4px
+}
+
+.collection-card{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:18px;
+ margin:20px 0;
+ background:#191919;
+ border:1px solid #4a351a;
+ border-left:4px solid var(--accent);
+ border-radius:7px
+}
+
+.collection-icon{font-size:30px}
+
+.collection-content{flex:1}
+
+.collection-content h2{
+ font-size:16px;
+ margin-bottom:5px
+}
+
+.collection-content p{
+ font-size:12px;
+ color:#aaa;
+ line-height:1.5
+}
+
+.collection-button{
+ display:inline-block;
+ margin-top:11px;
+ padding:10px 14px;
+ border-radius:5px;
+ background:var(--accent);
+ color:#111;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:900
+}
+
+.thumb-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:14px
+}
+
+.thumb-card{
+ min-width:0;
+ cursor:pointer;
+ background:transparent;
+ border:0;
+ color:#fff;
+ text-align:left
+}
+
+.thumb-image{
+ position:relative;
+ aspect-ratio:16/9;
+ background:#252525;
+ border-radius:6px;
+ overflow:hidden;
+ border:1px solid #333
+}
+
+.thumb-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block
+}
+
+.thumb-image .thumb-placeholder{
+ position:absolute;
+ inset:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#303030,#101010);
+ color:var(--accent);
+ font-size:28px
+}
+
+.thumb-image .duration-tag{
+ position:absolute;
+ right:6px;
+ bottom:6px;
+ padding:3px 5px;
+ background:#000c;
+ border-radius:3px;
+ font-size:10px
+}
+
+.thumb-card:hover .thumb-image{border-color:var(--accent)}
+
+.thumb-card-title{
+ font-size:12px;
+ font-weight:700;
+ line-height:1.4;
+ margin-top:7px
+}
+
+.thumb-card-meta{
+ font-size:10px;
+ color:#999;
+ margin-top:4px
+}
+
+.gallery-modal{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:12px;
+ background:rgba(0,0,0,.88);
+ backdrop-filter:blur(7px)
+}
+
+.gallery-modal.show{display:flex}
+
+body.modal-open{overflow:hidden}
+
+.gallery-modal-box{
+ position:relative;
+ width:min(1100px,100%);
+ max-height:96vh;
+ overflow:hidden;
+ background:#151515;
+ border:1px solid #444;
+ border-radius:12px;
+ box-shadow:0 20px 70px #000b
+}
+
+.gallery-modal-head,.gallery-modal-title{display:none!important}
+
+.gallery-modal-close{
+ position:absolute;
+ top:10px;
+ right:10px;
+ z-index:60;
+ width:36px;
+ height:36px;
+ border:1px solid #ffffff55;
+ border-radius:7px;
+ background:#171717d9;
+ color:#fff;
+ font-size:23px;
+ line-height:1;
+ cursor:pointer;
+ flex:none
+}
+
+.gallery-video-shell{
+ position:relative;
+ background:#000;
+ overflow:hidden
+}
+
+.gallery-video-shell video{
+ display:block;
+ width:100%;
+ max-height:78vh;
+ aspect-ratio:16/15;
+ object-fit:contain;
+ background:#000
+}
+
+.gallery-center-play{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ z-index:8;
+ width:68px;
+ height:68px;
+ border:2px solid #fff;
+ border-radius:50%;
+ color:#111;
+ background:#ff9d00eF;
+ font-size:29px;
+ cursor:pointer;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ transition:opacity .25s
+}
+
+.gallery-center-play.hidden{
+ opacity:0;
+ pointer-events:none
+}
+
+.gallery-video-controls{
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:0;
+ z-index:22;
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:14px 12px;
+ background:linear-gradient(transparent,rgba(0,0,0,.88));
+ opacity:1;
+ transition:opacity .25s
+}
+
+.gallery-video-shell.controls-hidden .gallery-video-controls{
+ opacity:0;
+ pointer-events:none
+}
+
+.gallery-video-control{
+ height:36px;
+ min-width:38px;
+ border:1px solid #ffffff45;
+ border-radius:6px;
+ background:#171717d9;
+ color:#fff;
+ cursor:pointer;
+ flex:none
+}
+
+.gallery-video-progress{
+ height:6px;
+ flex:1;
+ min-width:30px;
+ background:#ffffff70;
+ border-radius:9px;
+ overflow:hidden;
+ cursor:pointer;
+ touch-action:none
+}
+
+.gallery-video-progress-fill{
+ height:100%;
+ width:0;
+ background:var(--accent)
+}
+
+.gallery-video-time{
+ min-width:82px;
+ text-align:center;
+ color:#fff;
+ font-size:11px;
+ white-space:nowrap;
+ text-shadow:0 1px 3px #000
+}
+
+.gallery-video-overlay{
+ position:absolute;
+ inset:0;
+ z-index:30;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+ background:#000c;
+ backdrop-filter:blur(5px)
+}
+
+.gallery-video-overlay.show{display:flex}
+
+.gallery-video-overlay-box{
+ width:min(500px,94%);
+ padding:28px 22px;
+ text-align:center;
+ background:#1b1b1b;
+ border:1px solid #444;
+ border-radius:12px;
+ box-shadow:0 15px 50px #000b
+}
+
+.gallery-video-overlay-box h3{
+ font-size:22px;
+ color:#fff
+}
+
+.gallery-video-overlay-box p{
+ margin:10px 0 17px;
+ color:#bbb;
+ font-size:13px;
+ line-height:1.5
+}
+
+.gallery-video-continue{
+ display:block;
+ padding:15px;
+ background:var(--accent);
+ color:#111;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:900;
+ border-radius:6px
+}
+
+.gallery-video-hint{display:none!important}
+
+.gallery-video-shell.controls-hidden .gallery-center-play{
+ opacity:0;
+ pointer-events:none
+}
+
+.gallery-video-shell:fullscreen{
+ width:100vw;
+ height:100vh;
+ height:100dvh;
+ display:block;
+ background:#000
+}
+
+.gallery-video-shell:fullscreen video{
+ width:100%;
+ height:100%;
+ max-height:none;
+ aspect-ratio:auto;
+ object-fit:contain
+}
+
+.gallery-video-shell:fullscreen .gallery-center-play{
+ position:absolute;
+ left:50%;
+ top:50%
+}
+
+.gallery-video-shell:fullscreen .gallery-video-controls{
+ position:absolute;
+ left:0;
+ right:0;
+ bottom:0;
+ padding:calc(14px + env(safe-area-inset-bottom)) 14px 14px;
+ z-index:22
+}
+
+.gallery-video-shell:fullscreen .gallery-video-overlay{z-index:30}
+.gallery-video-shell:fullscreen .gallery-modal-close{z-index:60}
+
+footer{
+ text-align:center;
+ color:#777;
+ font-size:11px;
+ padding:25px 0
+}
+
+.player-shell:fullscreen,.player-shell.is-fullscreen{
+ width:100vw;
+ height:100vh;
+ height:100dvh;
+ border:0;
+ border-radius:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#000
+}
+
+.player-shell:fullscreen video,.player-shell.is-fullscreen video{
+ width:100%;
+ height:100%;
+ max-height:100vh;
+ max-height:100dvh;
+ aspect-ratio:auto
+}
+
+@media(max-width:850px){
+ .player-layout{grid-template-columns:1fr}
+ .side-panel{display:none}
+ .thumb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:600px){
+ .topbar{height:56px;padding:0 11px}
+ .brand{font-size:18px}
+ main{padding:12px 10px 35px}
+ .thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .player-shell video{aspect-ratio:5/4}
+ .title{font-size:19px}
+ .collection-card{padding:13px;gap:10px}
+ .collection-content h2{font-size:14px}
+ .collection-content p{font-size:11px}
+ .time{min-width:52px;font-size:10px}
+ .ctrl{width:33px;height:32px}
+ .center-play-btn{width:58px;height:58px}
+ .gallery-modal{padding:5px}
+ .gallery-modal-box{max-height:98vh;border-radius:9px}
+ .gallery-video-shell video{max-height:72vh}
+ .gallery-modal-close{top:8px;right:8px;width:36px;height:36px}
+ .gallery-video-controls{gap:6px;padding:10px 8px}
+ .gallery-video-time{min-width:70px;font-size:10px}
+ .gallery-center-play{width:60px;height:60px;font-size:26px}
+ .gallery-video-shell:fullscreen .gallery-video-controls{padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+ .continue-box{width:94%;padding:28px 18px}
+ .continue-box h2{font-size:21px}
+ .ad-button{padding:15px 12px}
+ .gallery-video-overlay-box{width:94%;padding:26px 17px}
+ .gallery-video-overlay-box h3{font-size:20px}
+ .telegram-banner{min-height:80px;font-size:20px}
+}
+
+.ctrl,.gallery-video-control{
+ -webkit-appearance:none!important;
+ appearance:none!important;
+ background:#171717!important;
+ background-color:#171717!important;
+ color:#fff!important;
+ border:1px solid #666!important;
+ box-shadow:none!important;
+ filter:none!important;
+ opacity:1!important;
+ forced-color-adjust:none!important;
+ -webkit-tap-highlight-color:transparent
+}
+
+.ctrl,.gallery-video-control{
+ font-weight:900!important;
+ text-shadow:none!important
+}
+
+.center-play-btn,.gallery-center-play{
+ -webkit-appearance:none!important;
+ appearance:none!important;
+ color:#111!important;
+ background:#ff9d00!important;
+ border:2px solid #fff!important;
+ forced-color-adjust:none!important
+}
+
+.ctrl:active,.gallery-video-control:active{
+ background:#333!important;
+ color:#fff!important
+}
+
+html,body{color-scheme:dark}
+
+.progress,.gallery-video-progress{
+ background:#777!important;
+ background-color:#777!important;
+ opacity:1!important
+}
+
+.progress-fill,.gallery-video-progress-fill{
+ background:#ff9000!important;
+ background-color:#ff9000!important;
+ opacity:1!important
+}
+
+.gallery-video-progress{
+ height:7px!important;
+ min-height:7px!important
+}
+
+.gallery-video-progress-fill{
+ height:100%!important;
+ min-height:7px!important
+}
+
+.telegram-banner{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:15px;
+ width:100%;
+ min-height:60px;
+ margin:20px 0;
+ border-radius:60px;
+ background:#229ed9;
+ color:white;
+ text-decoration:none;
+ font-size:23px;
+ font-weight:bold;
+ box-shadow:0 8px 25px #229ed955
+}
+
+.telegram-banner svg{
+ width:38px;
+ height:38px;
+ flex-shrink:0
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">▶</div>
+    <div class="brand-name">Nao <span>Satsuki</span></div>
+  </div>
+
+  <div class="top-actions">
+    <div class="language-switch" aria-label="Pilih bahasa">
+      <button class="lang-btn active" type="button" data-lang="id">ID</button>
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+    </div>
+
+    <button class="share-top" type="button" id="shareButton" aria-label="Bagikan">↗</button>
+  </div>
+</header>
+
+<main>
+
+<h2 class="section-heading" data-i18n="watchNow">
+▶ Tonton Sekarang
+</h2>
+
+<div class="player-layout">
+
+<div class="player-column">
+
+<section class="player-shell" id="mainPlayer" aria-label="Pemutar video utama">
+
+<video
+ id="mainVideo"
+ playsinline
+ preload="metadata"
+ src="https://cdn2.videy.co/pCLDw0Z01.mp4">
+</video>
+
+<div class="video-top-gradient"></div>
+
+<div class="player-badge" data-i18n="badge">
+HD • Mobile Friendly
+</div>
+
+<button
+ class="center-play-btn"
+ type="button"
+ data-action="center-play"
+ aria-label="Putar video">
+▶
+</button>
+
+<div class="continue-overlay" id="continueOverlay">
+
+<div class="continue-box">
+
+<div class="ad-icon">▶</div>
+
+<h2 data-i18n="continueTitle">
+Lanjutkan Video
+</h2>
+
+<p data-i18n="continueDescription">
+Video dijeda sementara. Tekan tombol di bawah untuk membuka tautan iklan dan melanjutkan video.
+</p>
+
+<a
+ class="ad-button"
+ href="https://www.profitableratecpmnetwork.com/dzth71h9?key=0d1e630d97de4d34d79e6dd18d6a2fe8"
+ target="_blank"
+ rel="noopener noreferrer"
+ id="mainContinueButton"
+ data-i18n="continueButton">
+Lanjutkan &amp; Buka Iklan
+</a>
+
+<div class="small-note" data-i18n="adNote">
+Tautan dibuka hanya setelah kamu menekan tombol.
+</div>
+
+</div>
+</div>
+
+<div class="controls">
+
+<button
+ class="ctrl"
+ type="button"
+ data-action="play"
+ aria-label="Putar atau jeda">
+▶
+</button>
+
+<div
+ class="progress"
+ data-action="seek"
+ role="slider"
+ aria-label="Posisi video"
+ tabindex="0">
+
+<div class="progress-fill"></div>
+
+</div>
+
+<div class="time">
+0:00 / 0:00
+</div>
+
+<button
+ class="ctrl"
+ type="button"
+ data-action="fullscreen"
+ aria-label="Fullscreen">
+⛶
+</button>
+
+</div>
+
+</section>
+
+<section class="info">
+
+<h1 class="title" id="videoTitle">
+Nao Satsuki
+</h1>
+
+<div class="meta" id="videoDescription">
+Nikmati video dengan tampilan nyaman di HP maupun desktop.
+</div>
+
+</section>
+
+<a
+ href="https://t.me/asupan_videyy1"
+ target="_blank"
+ rel="noopener noreferrer"
+ class="telegram-banner">
+
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path
+ fill="currentColor"
+ d="M21.9 4.6 18.7 20c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.6l-5-1.6c-1.1-.3-1.1-1.1.2-1.6L20.7 3.1c.9-.3 1.6.2 1.2 1.5Z"/>
+</svg>
+
+<span>
+Join Channel Telegram
+</span>
+
+</a>
+
+</div>
+
+<aside class="side-panel">
+
+<h3 data-i18n="popularNow">
+🔥 Pilihan Video
+</h3>
+
+<div id="sideSuggestions"></div>
+
+</aside>
+
+</div>
+
+<section>
+
+<h2 class="section-heading" data-i18n="allVideos">
+▶ Semua Video
+</h2>
+
+<div class="thumb-grid" id="mainThumbGrid"></div>
+
+</section>
+
+<section class="collection-card" aria-label="Kumpulan video lengkap">
+
+<div class="collection-icon">
+🎬
+</div>
+
+<div class="collection-content">
+
+<h2 data-i18n="collectionTitle">
+🔥 Kumpulan Video Lengkap
+</h2>
+
+<p data-i18n="collectionDescription">
+Temukan video lainnya dalam satu koleksi. Klik tombol di bawah untuk melihat selengkapnya.
+</p>
+
+<a
+ class="collection-button"
+ href="https://www.profitableratecpmnetwork.com/dzth71h9?key=0d1e630d97de4d34d79e6dd18d6a2fe8"
+ target="_blank"
+ rel="noopener noreferrer"
+ data-i18n="collectionButton">
+Lihat Koleksi Video Lengkap ↗
+</a>
+
+</div>
+</section>
+
+<div
+ class="gallery-modal"
+ id="galleryModal"
+ aria-hidden="true"
+ role="dialog"
+ aria-modal="true"
+ aria-label="Pemutar video pilihan">
+
+<div class="gallery-modal-box">
+
+<button
+ class="gallery-modal-close"
+ id="galleryModalClose"
+ type="button"
+ aria-label="Tutup">
+×
+</button>
+
+<div class="gallery-video-shell" id="galleryVideoShell">
+
+<video
+ id="galleryVideo"
+ playsinline
+ preload="metadata">
+</video>
+
+<button
+ class="gallery-center-play"
+ id="galleryCenterPlay"
+ type="button"
+ aria-label="Putar atau jeda video">
+▶
+</button>
+
+<div
+ class="gallery-video-overlay"
+ id="galleryVideoOverlay">
+
+<div class="gallery-video-overlay-box">
+
+<div class="ad-icon">▶</div>
+
+<h3 data-i18n="continueTitle">
+Lanjutkan Video
+</h3>
+
+<p data-i18n="continueDescription">
+Video dijeda sementara. Tekan tombol di bawah untuk membuka tautan iklan dan melanjutkan video.
+</p>
+
+<a
+ class="gallery-video-continue"
+ id="galleryContinueButton"
+ href="https://www.profitableratecpmnetwork.com/dzth71h9?key=0d1e630d97de4d34d79e6dd18d6a2fe8"
+ target="_blank"
+ rel="noopener noreferrer"
+ data-i18n="continueButton">
+Lanjutkan &amp; Buka Iklan
+</a>
+
+</div>
+</div>
+
+<div class="gallery-video-controls">
+
+<button
+ class="gallery-video-control"
+ id="galleryPlay"
+ type="button"
+ aria-label="Putar atau jeda">
+▶
+</button>
+
+<div
+ class="gallery-video-progress"
+ id="galleryProgress"
+ role="slider"
+ tabindex="0"
+ aria-label="Posisi video">
+
+<div
+ class="gallery-video-progress-fill"
+ id="galleryProgressFill">
+</div>
+
+</div>
+
+<div
+ class="gallery-video-time"
+ id="galleryTime">
+0:00 / 0:00
+</div>
+
+<button
+ class="gallery-video-control"
+ id="galleryFullscreen"
+ type="button"
+ aria-label="Layar penuh">
+⛶
+</button>
+
+</div>
+
+</div>
+</div>
+</div>
+
+<footer data-i18n="footer">
+© 2026 • Video Player
+</footer>
+
+</main>
+
+<script>
+(() => {
+"use strict";
+
+/* ====================================================
+   URL IKLAN
+==================================================== */
+
+const AD_URL =
+"https://www.profitableratecpmnetwork.com/dzth71h9?key=0d1e630d97de4d34d79e6dd18d6a2fe8";
+
+const MAIN_SOURCE =
+"https://cdn2.videy.co/pCLDw0Z01.mp4";
+
+const MAIN_LIST_SOURCE =
+"https://cdn2.videy.co/ZXhGr7Jy1.mp4";
+
+const MAIN_SOURCES=[
+
+"https://cdn2.videy.co/ihZuqR9o1.mp4",
+"https://cdn2.videy.co/nQ8MkNAN1.mp4",
+"https://cdn2.videy.co/IUD4in5q1.mp4",
+"https://cdn2.videy.co/7CwxWvUd1.mp4",
+"https://cdn2.videy.co/7EuMnGJg1.mp4",
+"https://cdn2.videy.co/mA1Cj52k1.mp4",
+"https://cdn2.videy.co/61gij7Lr1.mp4",
+"https://cdn2.videy.co/Pd0tkokm1.mp4",
+"https://cdn2.videy.co/pOWu1aV91.mp4",
+"https://cdn2.videy.co/49XFkjVG1.mp4",
+"https://cdn2.videy.co/EPXl8ufU1.mp4",
+"https://cdn2.videy.co/DekDEjIG1.mp4",
+"https://cdn2.videy.co/zy0KDz531.mp4",
+"https://cdn2.videy.co/mnAx91En1.mp4",
+"https://cdn2.videy.co/nabuBHsQ1.mp4",
+"https://cdn2.videy.co/5xWQYmr01.mp4",
+"https://cdn2.videy.co/dc2DkWzx1.mp4",
+"https://cdn2.videy.co/ZwJVzbIp1.mp4",
+"https://cdn2.videy.co/vyUIkysQ1.mp4"
+
+];
+
+const POSTERS_MAIN=[
+
+"https://jpcdn.it/img/1f971d9d22753e9eb41c8667c223d541.jpg",
+"https://jpcdn.it/img/3f9a45e3d9065dfceae202cbf87af3d0.jpg",
+"https://jpcdn.it/img/7d22677d5ff051076042c57867dd1b81.jpg",
+"https://jpcdn.it/img/585f9b5f0b4cac67faa9a9638436c8e7.jpg",
+"https://jpcdn.it/img/0d1f21a27b87812e9f86cd6b2aa1e0bc.jpg",
+"https://jpcdn.it/img/24d186e2542c270ae4af3e8af6c6e2db.jpg",
+"https://jpcdn.it/img/085c570a4343b060a5e792d07bbcb5bd.jpg",
+"https://jpcdn.it/img/0d8a4429f64ff7cbb70456827e4a7153.jpg",
+"https://jpcdn.it/img/767efeeef81e3756ee0ace88fec7df74.jpg",
+"https://jpcdn.it/img/046c19eee08274b016b894b07b72bfa2.jpg",
+"https://jpcdn.it/img/70b4b5d4ff8494706fa0ac6506573bed.jpg",
+"https://jpcdn.it/img/a5b2224d2088851210220c71e43a4f5c.jpg",
+"https://jpcdn.it/img/de8a8157501ac660988d9ba5fdf3a2fc.jpg",
+"https://jpcdn.it/img/43e5fe100cd58640fa3b62d3bc90dc35.jpg",
+"https://jpcdn.it/img/7dc3a44a70bba39ad89764d143be7012.jpg",
+"https://jpcdn.it/img/9be171d3e82282e0e23b14fa642250b8.jpg",
+"https://jpcdn.it/img/6c0711dce1115f890414852e738d813f.jpg",
+"https://jpcdn.it/img/f5b689f2dcb2504df3f41c93564c8dd5.jpg",
+"https://jpcdn.it/img/3af27bf7378b105259df3b51dadda16b.jpg",
+"https://jpcdn.it/img/64ec6956ac2dd0cb1b7be7b5043d58a1.jpg"
+
+];
+
+/* ====================================================
+   PRELOAD POSTER
+==================================================== */
+
+POSTERS_MAIN.forEach(url=>{
+ const img=new Image();
+ img.src=url;
+});
+
+/* ====================================================
+   GATE
+==================================================== */
+
+const GATE_TIMES=[15,40];
+
+const $=id=>document.getElementById(id);
+
+const fmt=s=>
+ !Number.isFinite(s)||s<0
+ ?"0:00"
+ :Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+
+/* ====================================================
+   RESUME SYSTEM V3
+==================================================== */
+
+const RESUME_PREFIX="video_resume_v3_";
+
+const RESUME_TTL=
+ 6*60*60*1000;
+
+function resumeKey(src){
+
+ let encoded="";
+
+ try{
+
+  encoded=
+   btoa(
+    unescape(
+     encodeURIComponent(src)
+    )
+   );
+
+ }catch(e){
+
+  encoded=
+   src.replace(/[^a-zA-Z0-9]/g,"");
+
+ }
+
+ return RESUME_PREFIX+
+  encoded
+   .replace(/[^a-zA-Z0-9]/g,"")
+   .slice(0,100);
+
+}
+
+function writeResumeState(src,data){
+
+ if(!src)
+  return;
+
+ const state={
+  source:src,
+  time:Math.max(
+   0,
+   Number(data.time)||0
+  ),
+  gateIndex:Math.max(
+   0,
+   Number(data.gateIndex)||0
+  ),
+  playerType:
+   data.playerType==="gallery"
+    ?"gallery"
+    :"main",
+  title:
+   typeof data.title==="string"
+    ?data.title
+    :"Video",
+  returnPending:
+   Boolean(data.returnPending),
+  savedAt:Date.now()
+ };
+
+ const key=resumeKey(src);
+
+ const raw=
+  JSON.stringify(state);
+
+ try{
+
+  localStorage.setItem(
+   key,
+   raw
+  );
+
+ }catch(e){}
+
+ try{
+
+  sessionStorage.setItem(
+   key,
+   raw
+  );
+
+ }catch(e){}
+
+}
+
+function readStorageState(
+ storage,
+ key
+){
+
+ try{
+
+  const raw=
+   storage.getItem(key);
+
+  if(!raw)
+   return null;
+
+  const data=
+   JSON.parse(raw);
+
+  if(
+   !data ||
+   !data.source ||
+   !Number.isFinite(data.time)
+  ){
+
+   return null;
+
+  }
+
+  return data;
+
+ }catch(e){
+
+  return null;
+
+ }
+
+}
+
+function getResumeState(src){
+
+ if(!src)
+  return null;
+
+ const key=
+  resumeKey(src);
+
+ const candidates=[];
+
+ try{
+
+  const local=
+   readStorageState(
+    localStorage,
+    key
+   );
+
+  if(local)
+   candidates.push(local);
+
+ }catch(e){}
+
+ try{
+
+  const session=
+   readStorageState(
+    sessionStorage,
+    key
+   );
+
+  if(session)
+   candidates.push(session);
+
+ }catch(e){}
+
+ if(!candidates.length)
+  return null;
+
+ candidates.sort(
+  (a,b)=>
+   Number(b.savedAt||0)-
+   Number(a.savedAt||0)
+ );
+
+ const data=
+  candidates[0];
+
+ if(
+  data.savedAt &&
+  Date.now()-data.savedAt>RESUME_TTL
+ ){
+
+  clearResumeState(src);
+
+  return null;
+
+ }
+
+ if(data.source!==src)
+  return null;
+
+ return data;
+
+}
+
+function clearResumeState(src){
+
+ if(!src)
+  return;
+
+ const key=
+  resumeKey(src);
+
+ try{
+
+  localStorage.removeItem(key);
+
+ }catch(e){}
+
+ try{
+
+  sessionStorage.removeItem(key);
+
+ }catch(e){}
+
+}
+
+function savePopupResume(
+ src,
+ title,
+ time,
+ gateIndex,
+ returnPending
+){
+
+ writeResumeState(
+  src,
+  {
+   time:time,
+   gateIndex:gateIndex,
+   playerType:"gallery",
+   title:title||"Video",
+   returnPending:
+    Boolean(returnPending)
+  }
+ );
+
+}
+
+function saveMainResume(
+ time,
+ gateIndex,
+ returnPending
+){
+
+ writeResumeState(
+  MAIN_SOURCE,
+  {
+   time:time,
+   gateIndex:gateIndex,
+   playerType:"main",
+   title:"Nao Satsuki",
+   returnPending:
+    Boolean(returnPending)
+  }
+ );
+
+}
+
+function seek(v,p,x){
+
+ if(!v.duration)
+  return;
+
+ const r=
+  p.getBoundingClientRect();
+
+ v.currentTime=
+  Math.max(
+   0,
+   Math.min(
+    1,
+    (x-r.left)/r.width
+   )
+  )*v.duration;
+
+}
+
+/* ====================================================
+   FULLSCREEN
+==================================================== */
+
+async function fullscreen(el){
+
+ try{
+
+  if(document.fullscreenElement===el){
+
+   await document.exitFullscreen();
+
+  }else if(el.requestFullscreen){
+
+   await el.requestFullscreen();
+
+  }else{
+
+   el.classList.toggle(
+    "is-fullscreen"
+   );
+
+  }
+
+ }catch(e){
+
+  el.classList.toggle(
+   "is-fullscreen"
+  );
+
+ }
+
+}
+
+/* ====================================================
+   POPUP PLAYER
+==================================================== */
+
+const galleryModal=
+ $("galleryModal");
+
+const galleryVideo=
+ $("galleryVideo");
+
+const galleryShell=
+ $("galleryVideoShell");
+
+const galleryOverlay=
+ $("galleryVideoOverlay");
+
+const galleryPlay=
+ $("galleryPlay");
+
+const galleryProgress=
+ $("galleryProgress");
+
+const galleryProgressFill=
+ $("galleryProgressFill");
+
+const galleryTime=
+ $("galleryTime");
+
+const galleryCenterPlay=
+ $("galleryCenterPlay");
+
+let galleryGateIndex=0;
+
+let galleryControlsTimer=null;
+
+let galleryCurrentSource="";
+
+let galleryCurrentTitle="Video";
+
+let galleryRestored=false;
+
+let galleryAutoRestore=false;
+
+/* ====================================================
+   POPUP CONTROLS
+==================================================== */
+
+function showGalleryControls(){
+
+ clearTimeout(
+  galleryControlsTimer
+ );
+
+ if(
+  galleryOverlay.classList.contains(
+   "show"
+  )
+ ){
+
+  galleryShell.classList.add(
+   "controls-hidden"
+  );
+
+  galleryCenterPlay.classList.add(
+   "hidden"
+  );
+
+  return;
+
+ }
+
+ galleryShell.classList.remove(
+  "controls-hidden"
+ );
+
+ galleryCenterPlay.classList.remove(
+  "hidden"
+ );
+
+ galleryCenterPlay.textContent=
+  galleryVideo.paused
+   ?"▶"
+   :"Ⅱ";
+
+ if(
+  !galleryVideo.paused &&
+  !galleryVideo.ended
+ ){
+
+  galleryControlsTimer=
+   setTimeout(()=>{
+
+    if(
+     !galleryVideo.paused &&
+     !galleryVideo.ended &&
+     !galleryOverlay.classList.contains(
+      "show"
+     )
+    ){
+
+     galleryShell.classList.add(
+      "controls-hidden"
+     );
+
+     galleryCenterPlay.classList.add(
+      "hidden"
+     );
+
+    }
+
+   },2200);
+
+ }
+
+}
+
+function updateGalleryPlay(){
+
+ galleryPlay.textContent=
+  galleryVideo.paused
+   ?"▶"
+   :"Ⅱ";
+
+ galleryCenterPlay.textContent=
+  galleryVideo.paused
+   ?"▶"
+   :"Ⅱ";
+
+ if(
+  galleryOverlay.classList.contains(
+   "show"
+  )
+ ){
+
+  galleryShell.classList.add(
+   "controls-hidden"
+  );
+
+  galleryCenterPlay.classList.add(
+   "hidden"
+  );
+
+  clearTimeout(
+   galleryControlsTimer
+  );
+
+  return;
+
+ }
+
+ if(
+  galleryVideo.paused ||
+  galleryVideo.ended
+ ){
+
+  clearTimeout(
+   galleryControlsTimer
+  );
+
+  galleryShell.classList.remove(
+   "controls-hidden"
+  );
+
+  galleryCenterPlay.classList.remove(
+   "hidden"
+  );
+
+ }else{
+
+  showGalleryControls();
+
+ }
+
+}
+
+function updateGalleryTime(){
+
+ const duration=
+  galleryVideo.duration;
+
+ const current=
+  galleryVideo.currentTime||0;
+
+ if(
+  Number.isFinite(duration) &&
+  duration>0
+ ){
+
+  galleryTime.textContent=
+   fmt(current)+
+   " / "+
+   fmt(duration);
+
+  galleryProgressFill.style.width=
+   (current/duration*100)+"%";
+
+ }else{
+
+  galleryTime.textContent=
+   fmt(current)+
+   " / 0:00";
+
+ }
+
+}
+
+/* ====================================================
+   BUKA POPUP
+==================================================== */
+
+function openGalleryPlayer(
+ src,
+ title,
+ autoResume=false
+){
+
+ galleryGateIndex=0;
+
+ galleryCurrentSource=src;
+
+ galleryCurrentTitle=
+  title||"Video";
+
+ galleryRestored=false;
+
+ galleryAutoRestore=
+  Boolean(autoResume);
+
+ clearTimeout(
+  galleryControlsTimer
+ );
+
+ galleryShell.classList.remove(
+  "controls-hidden"
+ );
+
+ galleryOverlay.classList.remove(
+  "show"
+ );
+
+ galleryModal.classList.add(
+  "show"
+ );
+
+ galleryModal.setAttribute(
+  "aria-hidden",
+  "false"
+ );
+
+ document.body.classList.add(
+  "modal-open"
+ );
+
+ galleryVideo.pause();
+
+ galleryVideo.removeAttribute(
+  "src"
+ );
+
+ galleryVideo.src=src;
+
+ galleryVideo.load();
+
+ galleryProgressFill.style.width=
+  "0%";
+
+ galleryTime.textContent=
+  "0:00 / 0:00";
+
+ galleryPlay.textContent="▶";
+
+ galleryCenterPlay.classList.remove(
+  "hidden"
+ );
+
+ galleryCenterPlay.textContent="▶";
+
+ const p=
+  galleryVideo.play();
+
+ if(
+  p &&
+  p.catch
+ ){
+
+  p.catch(()=>{
+   updateGalleryPlay();
+  });
+
+ }
+
+}
+
+/* ====================================================
+   AUTO RESUME POPUP - SEMUA PLATFORM
+==================================================== */
+
+function forceGalleryResume(){
+
+ if(
+  !galleryModal.classList.contains("show") ||
+  galleryOverlay.classList.contains("show") ||
+  galleryVideo.ended
+ )
+  return;
+
+ if(!galleryVideo.paused)
+  return;
+
+ const p=
+  galleryVideo.play();
+
+ if(
+  p &&
+  p.catch
+ ){
+
+  p.catch(()=>{});
+
+ }
+
+}
+
+function scheduleGalleryAutoResume(){
+
+ const delays=[
+  100,
+  300,
+  700,
+  1200,
+  2000
+ ];
+
+ delays.forEach(delay=>{
+
+  setTimeout(()=>{
+
+   if(
+    document.visibilityState==="visible"
+   ){
+
+    forceGalleryResume();
+
+   }
+
+  },delay);
+
+ });
+
+}
+
+/* ====================================================
+   RESTORE POPUP
+==================================================== */
+
+function restoreGalleryPosition(){
+
+ if(!galleryCurrentSource)
+  return false;
+
+ if(galleryRestored)
+  return true;
+
+ const saved=
+  getResumeState(
+   galleryCurrentSource
+  );
+
+ if(!saved)
+  return false;
+
+ if(
+  saved.playerType!=="gallery"
+ )
+  return false;
+
+ if(
+  !saved.returnPending &&
+  !galleryAutoRestore
+ )
+  return false;
+
+ if(
+  !Number.isFinite(
+   galleryVideo.duration
+  ) ||
+  galleryVideo.duration<=0
+ )
+  return false;
+
+ const safeTime=
+  Math.min(
+   Math.max(
+    0,
+    Number(saved.time)||0
+   ),
+   Math.max(
+    0,
+    galleryVideo.duration-.2
+   )
+  );
+
+ const alreadyProgressed=
+  galleryVideo.currentTime>
+  safeTime+0.75;
+
+ if(!alreadyProgressed){
+
+  galleryVideo.currentTime=
+   safeTime;
+
+ }
+
+ galleryGateIndex=
+  Math.min(
+   GATE_TIMES.length,
+   Math.max(
+    0,
+    Number(saved.gateIndex)||0
+   )
+  );
+
+ galleryRestored=true;
+
+ writeResumeState(
+  galleryCurrentSource,
+  {
+   time:safeTime,
+   gateIndex:galleryGateIndex,
+   playerType:"gallery",
+   title:
+    saved.title||
+    galleryCurrentTitle,
+   returnPending:false
+  }
+ );
+
+ updateGalleryTime();
+
+ scheduleGalleryAutoResume();
+
+ return true;
+
+}
+
+/* ====================================================
+   TUTUP POPUP
+==================================================== */
+
+function closeGalleryPlayer(){
+
+ clearTimeout(
+  galleryControlsTimer
+ );
+
+ if(
+  galleryCurrentSource &&
+  galleryVideo.duration &&
+  !galleryVideo.ended
+ ){
+
+  const saved=
+   getResumeState(
+    galleryCurrentSource
+   );
+
+  if(
+   !galleryOverlay.classList.contains(
+    "show"
+   )
+  ){
+
+   savePopupResume(
+    galleryCurrentSource,
+    galleryCurrentTitle,
+    galleryVideo.currentTime,
+    galleryGateIndex,
+    false
+   );
+
+  }else if(saved){
+
+   savePopupResume(
+    galleryCurrentSource,
+    galleryCurrentTitle,
+    saved.time,
+    saved.gateIndex,
+    saved.returnPending
+   );
+
+  }
+
+ }
+
+ if(
+  document.fullscreenElement===
+  galleryShell
+ ){
+
+  document.exitFullscreen().catch(
+   ()=>{}
+  );
+
+ }
+
+ galleryVideo.pause();
+
+ galleryVideo.removeAttribute(
+  "src"
+ );
+
+ galleryVideo.load();
+
+ galleryOverlay.classList.remove(
+  "show"
+ );
+
+ galleryShell.classList.remove(
+  "controls-hidden"
+ );
+
+ galleryModal.classList.remove(
+  "show"
+ );
+
+ galleryModal.setAttribute(
+  "aria-hidden",
+  "true"
+ );
+
+ document.body.classList.remove(
+  "modal-open"
+ );
+
+ galleryGateIndex=0;
+
+ galleryCurrentSource="";
+
+ galleryCurrentTitle="Video";
+
+ galleryRestored=false;
+
+ galleryAutoRestore=false;
+
+ galleryCenterPlay.classList.remove(
+  "hidden"
+ );
+
+ galleryCenterPlay.textContent="▶";
+
+ galleryPlay.textContent="▶";
+
+}
+
+function toggleGalleryPlay(){
+
+ if(
+  galleryOverlay.classList.contains(
+   "show"
+  )
+ )
+  return;
+
+ if(
+  galleryVideo.paused ||
+  galleryVideo.ended
+ ){
+
+  galleryVideo.play().catch(
+   ()=>{}
+  );
+
+ }else{
+
+  galleryVideo.pause();
+
+ }
+
+}
+
+$("galleryModalClose")
+.addEventListener(
+ "click",
+ closeGalleryPlayer
+);
+
+galleryModal.addEventListener(
+ "click",
+ e=>{
+
+  if(
+   e.target===galleryModal
+  )
+   closeGalleryPlayer();
+
+ }
+);
+
+document.addEventListener(
+ "keydown",
+ e=>{
+
+  if(
+   e.key==="Escape" &&
+   galleryModal.classList.contains(
+    "show"
+   )
+  ){
+
+   closeGalleryPlayer();
+
+  }
+
+ }
+);
+
+galleryPlay.addEventListener(
+ "click",
+ toggleGalleryPlay
+);
+
+galleryCenterPlay.addEventListener(
+ "click",
+ toggleGalleryPlay
+);
+
+galleryVideo.addEventListener(
+ "play",
+ updateGalleryPlay
+);
+
+galleryVideo.addEventListener(
+ "pause",
+ updateGalleryPlay
+);
+
+galleryVideo.addEventListener(
+ "ended",
+ ()=>{
+
+  if(
+   galleryCurrentSource
+  ){
+
+   clearResumeState(
+    galleryCurrentSource
+   );
+
+  }
+
+  updateGalleryPlay();
+
+ }
+);
+
+galleryVideo.addEventListener(
+ "loadedmetadata",
+ ()=>{
+
+  updateGalleryTime();
+
+  restoreGalleryPosition();
+
+ }
+);
+
+galleryVideo.addEventListener(
+ "durationchange",
+ updateGalleryTime
+);
+
+galleryVideo.addEventListener(
+ "timeupdate",
+ updateGalleryTime
+);
+
+galleryShell.addEventListener(
+ "pointerdown",
+ e=>{
+
+  if(
+   galleryOverlay.classList.contains(
+    "show"
+   )
+  )
+   return;
+
+  if(
+   e.target.closest(
+    ".gallery-video-overlay"
+   )
+  )
+   return;
+
+  if(
+   e.target.closest(
+    "#galleryModalClose"
+   )
+  )
+   return;
+
+  showGalleryControls();
+
+ }
+);
+
+galleryVideo.addEventListener(
+ "click",
+ ()=>{
+
+  if(
+   galleryOverlay.classList.contains(
+    "show"
+   )
+  )
+   return;
+
+  showGalleryControls();
+
+ }
+);
+
+/* ====================================================
+   GATE POPUP
+==================================================== */
+
+galleryVideo.addEventListener(
+ "timeupdate",
+ ()=>{
+
+  if(
+   galleryGateIndex<
+   GATE_TIMES.length &&
+   galleryVideo.currentTime>=
+   GATE_TIMES[galleryGateIndex]
+  ){
+
+   const gatePosition=
+    GATE_TIMES[galleryGateIndex];
+
+   galleryGateIndex++;
+
+   savePopupResume(
+    galleryCurrentSource,
+    galleryCurrentTitle,
+    gatePosition,
+    galleryGateIndex,
+    false
+   );
+
+   galleryVideo.currentTime=
+    gatePosition;
+
+   galleryVideo.pause();
+
+   clearTimeout(
+    galleryControlsTimer
+   );
+
+   galleryShell.classList.add(
+    "controls-hidden"
+   );
+
+   galleryCenterPlay.classList.add(
+    "hidden"
+   );
+
+   galleryOverlay.classList.add(
+    "show"
+   );
+
+  }
+
+ }
+);
+
+/* ====================================================
+   PROGRESS POPUP
+==================================================== */
+
+let gallerySeeking=false;
+
+function gallerySeekFromPointer(e){
+
+ seek(
+  galleryVideo,
+  galleryProgress,
+  e.clientX
+ );
+
+ updateGalleryTime();
+
+}
+
+galleryProgress.addEventListener(
+ "pointerdown",
+ e=>{
+
+  if(!galleryVideo.duration)
+   return;
+
+  gallerySeeking=true;
+
+  galleryProgress.setPointerCapture(
+   e.pointerId
+  );
+
+  gallerySeekFromPointer(e);
+
+ }
+);
+
+galleryProgress.addEventListener(
+ "pointermove",
+ e=>{
+
+  if(gallerySeeking)
+   gallerySeekFromPointer(e);
+
+ }
+);
+
+galleryProgress.addEventListener(
+ "pointerup",
+ e=>{
+
+  if(gallerySeeking)
+   gallerySeekFromPointer(e);
+
+  gallerySeeking=false;
+
+ }
+);
+
+galleryProgress.addEventListener(
+ "pointercancel",
+ ()=>{
+  gallerySeeking=false;
+ }
+);
+
+galleryProgress.addEventListener(
+ "click",
+ e=>{
+
+  if(
+   e.pointerType==="mouse"
+  )
+   gallerySeekFromPointer(e);
+
+ }
+);
+
+galleryProgress.addEventListener(
+ "keydown",
+ e=>{
+
+  if(
+   ["ArrowRight","ArrowLeft"].includes(
+    e.key
+   )
+  ){
+
+   e.preventDefault();
+
+   galleryVideo.currentTime=
+    Math.max(
+     0,
+     Math.min(
+      galleryVideo.duration||0,
+      galleryVideo.currentTime+
+      (
+       e.key==="ArrowRight"
+        ?5
+        :-5
+      )
+     )
+    );
+
+   updateGalleryTime();
+
+  }
+
+ }
+);
+
+/* ====================================================
+   LANJUTKAN POPUP
+==================================================== */
+
+$("galleryContinueButton")
+.addEventListener(
+ "click",
+ ()=>{
+
+  const savedTime=
+   galleryGateIndex>0
+    ?GATE_TIMES[
+      galleryGateIndex-1
+     ]
+    :galleryVideo.currentTime;
+
+  savePopupResume(
+   galleryCurrentSource,
+   galleryCurrentTitle,
+   savedTime,
+   galleryGateIndex,
+   true
+  );
+
+  galleryOverlay.classList.remove(
+   "show"
+  );
+
+  galleryShell.classList.add(
+   "controls-hidden"
+  );
+
+  galleryCenterPlay.classList.add(
+   "hidden"
+  );
+
+ }
+);
+
+/* ====================================================
+   FULLSCREEN POPUP
+==================================================== */
+
+$("galleryFullscreen")
+.addEventListener(
+ "click",
+ ()=>{
+
+  fullscreen(galleryShell);
+
+  showGalleryControls();
+
+ }
+);
+
+document.addEventListener(
+ "fullscreenchange",
+ ()=>{
+
+  if(
+   document.fullscreenElement===
+   galleryShell
+  ){
+
+   if(
+    galleryOverlay.classList.contains(
+     "show"
+    )
+   ){
+
+    galleryShell.classList.add(
+     "controls-hidden"
+    );
+
+    galleryCenterPlay.classList.add(
+     "hidden"
+    );
+
+   }else{
+
+    showGalleryControls();
+
+   }
+
+  }else if(
+   galleryModal.classList.contains(
+    "show"
+   )
+  ){
+
+   if(
+    galleryOverlay.classList.contains(
+     "show"
+    )
+   ){
+
+    galleryShell.classList.add(
+     "controls-hidden"
+    );
+
+    galleryCenterPlay.classList.add(
+     "hidden"
+    );
+
+   }else if(
+    galleryVideo.paused
+   ){
+
+    clearTimeout(
+     galleryControlsTimer
+    );
+
+    galleryShell.classList.remove(
+     "controls-hidden"
+    );
+
+    galleryCenterPlay.classList.remove(
+     "hidden"
+    );
+
+   }else{
+
+    showGalleryControls();
+
+   }
+
+  }
+
+ }
+);
+
+/* ====================================================
+   THUMBNAIL CARD
+==================================================== */
+
+function makeThumbCard(
+ src,
+ index,
+ kind,
+ poster
+){
+
+ const card=
+  document.createElement(
+   "button"
+  );
+
+ card.type="button";
+
+ card.className=
+  "thumb-card";
+
+ const image=
+  document.createElement(
+   "div"
+  );
+
+ image.className=
+  "thumb-image";
+
+ const fallback=
+  document.createElement(
+   "div"
+  );
+
+ fallback.className=
+  "thumb-placeholder";
+
+ fallback.textContent="▶";
+
+ image.appendChild(
+  fallback
+ );
+
+ if(
+  poster &&
+  poster.trim()
+ ){
+
+  const img=
+   document.createElement(
+    "img"
+   );
+
+  img.src=
+   poster.trim();
+
+  img.alt=
+   "Thumbnail "+
+   (
+    kind==="main"
+     ?"video "+(index+1)
+     :"trending "+(index+1)
+   );
+
+  img.loading="eager";
+
+  img.decoding="async";
+
+  img.fetchPriority="high";
+
+  img.onload=()=>{
+   fallback.remove();
+  };
+
+  img.onerror=()=>{
+   img.remove();
+  };
+
+  image.insertBefore(
+   img,
+   fallback
+  );
+
+ }
+
+ const tag=
+  document.createElement(
+   "span"
+  );
+
+ tag.className=
+  "duration-tag";
+
+ tag.textContent=
+  kind==="main"
+   ?"VIDEO "+(index+1)
+   :"TRENDING "+(index+1);
+
+ image.appendChild(
+  tag
+ );
+
+ const title=
+  document.createElement(
+   "div"
+  );
+
+ title.className=
+  "thumb-card-title";
+
+ title.textContent=
+  kind==="main"
+   ?(
+     index===0
+      ?"Nao Satsuki"
+      :"Video "+index
+    )
+   :"Trending Video "+(index+1);
+
+ const meta=
+  document.createElement(
+   "div"
+  );
+
+ meta.className=
+  "thumb-card-meta";
+
+ meta.textContent=
+  kind==="main"
+   ?"Video pilihan"
+   :"Video trending";
+
+ card.append(
+  image,
+  title,
+  meta
+ );
+
+ card.addEventListener(
+  "click",
+  ()=>{
+
+   openGalleryPlayer(
+    src,
+    kind==="main"
+     ?(
+       index===0
+        ?"Nao Satsuki"
+        :"Video "+index
+      )
+     :"Trending Video "+(index+1),
+    false
+   );
+
+  }
+ );
+
+ return card;
+
+}
+
+/* ====================================================
+   PLAYER UTAMA
+==================================================== */
+
+const shell=
+ $("mainPlayer");
+
+const video=
+ $("mainVideo");
+
+const overlay=
+ $("continueOverlay");
+
+const center=
+ shell.querySelector(
+  ".center-play-btn"
+ );
+
+const play=
+ shell.querySelector(
+  '[data-action="play"]'
+ );
+
+const progress=
+ shell.querySelector(
+  ".progress"
+ );
+
+const fill=
+ shell.querySelector(
+  ".progress-fill"
+ );
+
+const time=
+ shell.querySelector(
+  ".time"
+ );
+
+let gateIndex=0;
+
+let controlsTimer=null;
+
+let centerTimer=null;
+
+let resumeRestored=false;
+
+function showMainControls(){
+
+ clearTimeout(
+  controlsTimer
+ );
+
+ if(
+  overlay.classList.contains(
+   "show"
+  )
+ ){
+
+  shell.classList.add(
+   "controls-hidden"
+  );
+
+  center.classList.add(
+   "hidden"
+  );
+
+  return;
+
+ }
+
+ shell.classList.remove(
+  "controls-hidden"
+ );
+
+ if(!video.paused){
+
+  controlsTimer=
+   setTimeout(()=>{
+
+    if(
+     !video.paused &&
+     !overlay.classList.contains(
+      "show"
+     )
+    ){
+
+     shell.classList.add(
+      "controls-hidden"
+     );
+
+    }
+
+   },2200);
+
+ }
+
+}
+
+function updateMainPlay(){
+
+ if(
+  overlay.classList.contains(
+   "show"
+  )
+ ){
+
+  center.classList.add(
+   "hidden"
+  );
+
+  play.textContent="▶";
+
+  shell.classList.add(
+   "controls-hidden"
+  );
+
+  return;
+
+ }
+
+ center.classList.toggle(
+  "hidden",
+  !video.paused&&!video.ended
+ );
+
+ center.textContent="▶";
+
+ play.textContent=
+  video.paused
+   ?"▶"
+   :"Ⅱ";
+
+}
+
+function toggleMain(){
+
+ if(
+  overlay.classList.contains(
+   "show"
+  )
+ )
+  return;
+
+ if(video.paused){
+
+  video.play().catch(
+   updateMainPlay
+  );
+
+ }else{
+
+  video.pause();
+
+ }
+
+}
+
+center.onclick=
+ toggleMain;
+
+play.onclick=
+ toggleMain;
+
+/* ====================================================
+   RESTORE PLAYER UTAMA
+==================================================== */
+
+function restoreMainVideoPosition(){
+
+ if(resumeRestored)
+  return;
+
+ const saved=
+  getResumeState(
+   MAIN_SOURCE
+  );
+
+ if(!saved)
+  return;
+
+ if(
+  saved.playerType!=="main"
+ )
+  return;
+
+ if(
+  !Number.isFinite(
+   video.duration
+  ) ||
+  video.duration<=0
+ )
+  return;
+
+ if(
+  !saved.returnPending
+ )
+  return;
+
+ const safeTime=
+  Math.min(
+   Math.max(
+    0,
+    Number(saved.time)||0
+   ),
+   Math.max(
+    0,
+    video.duration-.2
+   )
+  );
+
+ video.currentTime=
+  safeTime;
+
+ gateIndex=
+  Math.min(
+   GATE_TIMES.length,
+   Math.max(
+    0,
+    Number(saved.gateIndex)||0
+   )
+  );
+
+ resumeRestored=true;
+
+ saveMainResume(
+  safeTime,
+  gateIndex,
+  false
+ );
+
+ updateMainPlay();
+
+ setTimeout(()=>{
+
+  if(
+   !video.paused &&
+   video.currentTime>safeTime+.5
+  )
+   return;
+
+  const p=
+   video.play();
+
+  if(
+   p &&
+   p.catch
+   )
+   p.catch(()=>{});
+
+ },150);
+
+}
+
+/* ====================================================
+   EVENT PLAYER UTAMA
+==================================================== */
+
+video.addEventListener(
+ "play",
+ ()=>{
+
+  updateMainPlay();
+
+  showMainControls();
+
+ }
+);
+
+video.addEventListener(
+ "pause",
+ updateMainPlay
+);
+
+video.addEventListener(
+ "ended",
+ ()=>{
+
+  clearResumeState(
+   MAIN_SOURCE
+  );
+
+  updateMainPlay();
+
+ }
+);
+
+video.addEventListener(
+ "loadedmetadata",
+ ()=>{
+
+  time.textContent=
+   "0:00 / "+
+   fmt(video.duration);
+
+  restoreMainVideoPosition();
+
+ }
+);
+
+video.addEventListener(
+ "timeupdate",
+ ()=>{
+
+  if(video.duration){
+
+   fill.style.width=
+    (
+     video.currentTime/
+     video.duration*
+     100
+    )+"%";
+
+   time.textContent=
+    fmt(video.currentTime)+
+    " / "+
+    fmt(video.duration);
+
+  }
+
+  if(
+   gateIndex<
+   GATE_TIMES.length &&
+   video.currentTime>=
+   GATE_TIMES[gateIndex]
+  ){
+
+   const gatePosition=
+    GATE_TIMES[gateIndex];
+
+   gateIndex++;
+
+   saveMainResume(
+    gatePosition,
+    gateIndex,
+    false
+   );
+
+   video.currentTime=
+    gatePosition;
+
+   video.pause();
+
+   clearTimeout(
+    controlsTimer
+   );
+
+   shell.classList.add(
+    "controls-hidden"
+   );
+
+   center.classList.add(
+    "hidden"
+   );
+
+   overlay.classList.add(
+    "show"
+   );
+
+  }
+
+ }
+);
+
+video.addEventListener(
+ "click",
+ ()=>{
+
+  if(
+   overlay.classList.contains(
+    "show"
+   )
+  )
+   return;
+
+  showMainControls();
+
+  if(!video.paused){
+
+   center.classList.remove(
+    "hidden"
+   );
+
+   center.textContent="Ⅱ";
+
+   clearTimeout(
+    centerTimer
+   );
+
+   centerTimer=
+    setTimeout(()=>{
+
+     if(
+      !video.paused &&
+      !overlay.classList.contains(
+       "show"
+      )
+     ){
+
+      center.classList.add(
+       "hidden"
+      );
+
+     }
+
+    },1600);
+
+  }
+
+ }
+);
+
+progress.onclick=e=>{
+
+ if(
+  !overlay.classList.contains(
+   "show"
+  )
+ ){
+
+  seek(
+   video,
+   progress,
+   e.clientX
+  );
+
+ }
+
+};
+
+progress.onkeydown=e=>{
+
+ if(
+  overlay.classList.contains(
+   "show"
+  )
+ )
+  return;
+
+ if(
+  ["ArrowRight","ArrowLeft"].includes(
+   e.key
+  )
+ ){
+
+  e.preventDefault();
+
+  video.currentTime=
+   Math.max(
+    0,
+    Math.min(
+     video.duration||0,
+     video.currentTime+
+     (
+      e.key==="ArrowRight"
+       ?5
+       :-5
+     )
+    )
+   );
+
+ }
+
+};
+
+/* ====================================================
+   LANJUTKAN PLAYER UTAMA
+==================================================== */
+
+$("mainContinueButton")
+.addEventListener(
+ "click",
+ ()=>{
+
+  const savedTime=
+   gateIndex>0
+    ?GATE_TIMES[
+      gateIndex-1
+     ]
+    :video.currentTime;
+
+  saveMainResume(
+   savedTime,
+   gateIndex,
+   true
+  );
+
+  overlay.classList.remove(
+   "show"
+  );
+
+  shell.classList.add(
+   "controls-hidden"
+  );
+
+  center.classList.add(
+   "hidden"
+  );
+
+ }
+);
+
+shell.querySelector(
+ '[data-action="fullscreen"]'
+).onclick=()=>{
+
+ if(
+  overlay.classList.contains(
+   "show"
+  )
+ )
+  return;
+
+ fullscreen(shell);
+
+};
+
+document.addEventListener(
+ "fullscreenchange",
+ ()=>{
+
+  shell.classList.toggle(
+   "is-fullscreen",
+   document.fullscreenElement===
+   shell
+  );
+
+  if(
+   overlay.classList.contains(
+    "show"
+   )
+  ){
+
+   shell.classList.add(
+    "controls-hidden"
+   );
+
+   center.classList.add(
+    "hidden"
+   );
+
+  }else{
+
+   showMainControls();
+
+  }
+
+ }
+);
+
+/* ====================================================
+   SEMUA VIDEO
+==================================================== */
+
+const mainGrid=
+ $("mainThumbGrid");
+
+const mainList=[
+ MAIN_LIST_SOURCE,
+ ...MAIN_SOURCES
+];
+
+const side=
+ $("sideSuggestions");
+
+mainList.forEach(
+ (src,i)=>{
+
+  mainGrid.appendChild(
+   makeThumbCard(
+    src,
+    i,
+    "main",
+    POSTERS_MAIN[i]
+   )
+  );
+
+  if(i<4){
+
+   const item=
+    document.createElement(
+     "div"
+    );
+
+   item.className=
+    "side-item";
+
+   const th=
+    document.createElement(
+     "div"
+    );
+
+   th.className=
+    "side-thumb";
+
+   const fb=
+    document.createElement(
+     "div"
+    );
+
+   fb.className=
+    "thumb-fallback";
+
+   fb.textContent="▶";
+
+   th.appendChild(
+    fb
+   );
+
+   const sidePoster=
+    POSTERS_MAIN[i];
+
+   if(
+    sidePoster &&
+    sidePoster.trim()
+   ){
+
+    const img=
+     document.createElement(
+      "img"
+     );
+
+    img.src=
+     sidePoster.trim();
+
+    img.alt=
+     "Thumbnail pilihan "+
+     (i+1);
+
+    img.loading="eager";
+
+    img.decoding="async";
+
+    img.fetchPriority="high";
+
+    img.onload=()=>{
+     fb.remove();
+    };
+
+    img.onerror=()=>{
+     img.remove();
+    };
+
+    th.insertBefore(
+     img,
+     fb
+    );
+
+   }
+
+   const label=
+    document.createElement(
+     "div"
+    );
+
+   label.className=
+    "side-item-text";
+
+   label.textContent=
+    i===0
+     ?"Nao Satsuki"
+     :"Video "+i;
+
+   const small=
+    document.createElement(
+     "small"
+    );
+
+   small.textContent=
+    "Putar video";
+
+   label.appendChild(
+    small
+   );
+
+   item.append(
+    th,
+    label
+   );
+
+   item.onclick=
+    ()=>openGalleryPlayer(
+     src,
+     i===0
+      ?"Nao Satsuki"
+      :"Video "+i,
+     false
+    );
+
+   item.style.cursor=
+    "pointer";
+
+   side.appendChild(
+    item
+   );
+
+  }
+
+ }
+);
+
+/* ====================================================
+   AUTO RESTORE POPUP
+==================================================== */
+
+function findPendingPopup(){
+
+ for(
+  let i=0;
+  i<mainList.length;
+  i++
+ ){
+
+  const src=
+   mainList[i];
+
+  const saved=
+   getResumeState(src);
+
+  if(
+   saved &&
+   saved.playerType==="gallery" &&
+   saved.returnPending
+  ){
+
+   return {
+    source:src,
+    title:
+     saved.title||
+     (
+      i===0
+       ?"Nao Satsuki"
+       :"Video "+i
+     ),
+    state:saved
+   };
+
+  }
+
+ }
+
+ return null;
+
+}
+
+function restorePendingPopup(){
+
+ if(
+  galleryModal.classList.contains(
+   "show"
+  )
+ )
+  return;
+
+ const pending=
+  findPendingPopup();
+
+ if(!pending)
+  return;
+
+ openGalleryPlayer(
+  pending.source,
+  pending.title,
+  true
+ );
+
+}
+
+/* ====================================================
+   PAGESHOW
+==================================================== */
+
+window.addEventListener(
+ "pageshow",
+ ()=>{
+
+  setTimeout(()=>{
+
+   restorePendingPopup();
+
+   if(
+    galleryModal.classList.contains(
+     "show"
+    )
+   ){
+
+    scheduleGalleryAutoResume();
+
+   }else{
+
+    restoreMainVideoPosition();
+
+   }
+
+  },180);
+
+ }
+);
+
+/* ====================================================
+   VISIBILITY CHANGE - FIX VIDEO UTAMA
+==================================================== */
+
+document.addEventListener(
+ "visibilitychange",
+ ()=>{
+
+  if(
+   document.visibilityState==="visible"
+  ){
+
+   if(
+    galleryModal.classList.contains("show")
+   ){
+
+    scheduleGalleryAutoResume();
+
+    return;
+
+   }
+
+   const saved=getResumeState(MAIN_SOURCE);
+
+   if(
+    saved &&
+    saved.playerType==="main" &&
+    saved.returnPending
+   ){
+
+    resumeRestored=false;
+
+    restoreMainVideoPosition();
+
+    setTimeout(()=>{
+
+     if(video.paused){
+
+      shell.classList.remove(
+       "controls-hidden"
+      );
+
+      center.classList.remove(
+       "hidden"
+      );
+
+      center.textContent="▶";
+
+      updateMainPlay();
+
+     }
+
+    },500);
+
+   }
+
+   return;
+
+  }
+
+  if(
+   document.visibilityState!=="hidden"
+  )
+   return;
+
+  if(
+   galleryCurrentSource &&
+   galleryOverlay.classList.contains("show")
+  ){
+
+   const gateTime=
+    galleryGateIndex>0
+     ?GATE_TIMES[galleryGateIndex-1]
+     :galleryVideo.currentTime;
+
+   savePopupResume(
+    galleryCurrentSource,
+    galleryCurrentTitle,
+    gateTime,
+    galleryGateIndex,
+    false
+   );
+
+  }
+
+  if(
+   overlay.classList.contains("show")
+  ){
+
+   const gateTime=
+    gateIndex>0
+     ?GATE_TIMES[gateIndex-1]
+     :video.currentTime;
+
+   saveMainResume(
+    gateTime,
+    gateIndex,
+    false
+   );
+
+  }
+
+ }
+);
+
+/* ====================================================
+   FOCUS
+==================================================== */
+
+window.addEventListener(
+ "focus",
+ ()=>{
+
+  if(
+   galleryModal.classList.contains(
+    "show"
+   )
+  ){
+
+   scheduleGalleryAutoResume();
+
+  }
+
+ }
+);
+
+/* ====================================================
+   PAGEHIDE
+==================================================== */
+
+window.addEventListener(
+ "pagehide",
+ ()=>{
+
+  if(
+   galleryCurrentSource &&
+   galleryOverlay.classList.contains(
+    "show"
+   )
+  ){
+
+   const gateTime=
+    galleryGateIndex>0
+     ?GATE_TIMES[
+       galleryGateIndex-1
+      ]
+     :galleryVideo.currentTime;
+
+   savePopupResume(
+    galleryCurrentSource,
+    galleryCurrentTitle,
+    gateTime,
+    galleryGateIndex,
+    true
+   );
+
+  }
+
+  if(
+   overlay.classList.contains(
+    "show"
+   )
+  ){
+
+   const gateTime=
+    gateIndex>0
+     ?GATE_TIMES[
+       gateIndex-1
+      ]
+     :video.currentTime;
+
+   saveMainResume(
+    gateTime,
+    gateIndex,
+    true
+   );
+
+  }
+
+ }
+);
+
+/* ====================================================
+   SHARE
+==================================================== */
+
+$("shareButton").onclick=
+ async()=>{
+
+  try{
+
+   if(navigator.share){
+
+    await navigator.share({
+     title:document.title,
+     text:"Tonton video ini",
+     url:location.href
+    });
+
+   }else if(
+    navigator.clipboard
+   ){
+
+    await navigator.clipboard.writeText(
+     location.href
+    );
+
+    alert(
+     "Link berhasil disalin"
+    );
+
+   }else{
+
+    prompt(
+     "Salin link:",
+     location.href
+    );
+
+   }
+
+  }catch(e){}
+
+ };
+
+/* ====================================================
+   JALANKAN RESTORE
+==================================================== */
+
+setTimeout(
+ ()=>{
+
+  restorePendingPopup();
+
+ },
+350
+);
+
+})();
+</script>
+
+<script>
+(() => {
+"use strict";
+
+const translations={
+
+id:{
+pageTitle:"🎬 Nao Satsuki",
+description:"Tonton video terbaru dan video lainnya.",
+watchNow:"▶ Tonton Sekarang",
+badge:"HD • Mobile Friendly",
+continueTitle:"Lanjutkan Video",
+continueDescription:"Video dijeda sementara. Tekan tombol di bawah untuk membuka tautan iklan dan melanjutkan video.",
+continueButton:"Lanjutkan & Buka Iklan",
+adNote:"Tautan dibuka hanya setelah kamu menekan tombol.",
+allVideos:"▶ Semua Video",
+popularNow:"🔥 Pilihan Video",
+collectionTitle:"🔥 Kumpulan Video Lengkap",
+collectionDescription:"Temukan video lainnya dalam satu koleksi. Klik tombol di bawah untuk melihat selengkapnya.",
+collectionButton:"Lihat Koleksi Video Lengkap ↗",
+popupHint:"Video diputar di jendela ini. Tutup untuk kembali ke daftar video.",
+footer:"© 2026 • Video Player"
+},
+
+en:{
+pageTitle:"🎬 Nao Satsuki",
+description:"Watch the latest videos and explore more.",
+watchNow:"▶ Watch Now",
+badge:"HD • Mobile Friendly",
+continueTitle:"Continue Watching",
+continueDescription:"The video is temporarily paused. Press the button below to open the ad link and continue watching.",
+continueButton:"Continue & Open Link",
+adNote:"The link will only open after you press the button.",
+allVideos:"▶ All Videos",
+popularNow:"🔥 Featured Videos",
+collectionTitle:"🔥 Complete Video Collection",
+collectionDescription:"Discover more videos in one collection. Click below to explore more.",
+collectionButton:"View Full Video Collection ↗",
+popupHint:"The video plays in this window. Close it to return to the video list.",
+footer:"© 2026 • Video Player"
+}
+
+};
+
+let lang="id";
+
+try{
+
+ const s=
+  localStorage.getItem(
+   "websiteLanguage"
+  );
+
+ if(
+  s==="id"||
+  s==="en"
+ )
+  lang=s;
+
+}catch(e){}
+
+function applyLanguage(next){
+
+ if(!translations[next])
+  return;
+
+ lang=next;
+
+ const t=
+  translations[lang];
+
+ document.documentElement.lang=
+  lang;
+
+ document.title=
+  t.pageTitle;
+
+ document.querySelector(
+  'meta[name="description"]'
+ ).content=
+  t.description;
+
+ document.querySelector(
+  'meta[property="og:title"]'
+ ).content=
+  t.pageTitle;
+
+ document.querySelector(
+  'meta[property="og:description"]'
+ ).content=
+  t.description;
+
+ document.querySelector(
+  'meta[name="twitter:title"]'
+ ).content=
+  t.pageTitle;
+
+ document.querySelector(
+  'meta[name="twitter:description"]'
+ ).content=
+  t.description;
+
+ document.querySelectorAll(
+  "[data-i18n]"
+ ).forEach(el=>{
+
+  const key=
+   el.dataset.i18n;
+
+  if(t[key])
+   el.textContent=
+    t[key];
+
+ });
+
+ document.querySelectorAll(
+  ".lang-btn"
+ ).forEach(b=>{
+
+  b.classList.toggle(
+   "active",
+   b.dataset.lang===lang
+  );
+
+  b.setAttribute(
+   "aria-pressed",
+   String(
+    b.dataset.lang===lang
+   )
+  );
+
+ });
+
+ try{
+
+  localStorage.setItem(
+   "websiteLanguage",
+   lang
+  );
+
+ }catch(e){}
+
+}
+
+document.querySelectorAll(
+ ".lang-btn"
+).forEach(b=>{
+
+ b.addEventListener(
+  "click",
+  ()=>applyLanguage(
+   b.dataset.lang
+  )
+ );
+
+});
+
+applyLanguage(lang);
+
+})();
+</script>
+
+<!-- HISTATS -->
+
+<script>
+
+var _Hasync = _Hasync || [];
+
+_Hasync.push([
+ 'Histats.start',
+ '1,5043495,4,0,0,0,00010000'
+]);
+
+_Hasync.push([
+ 'Histats.fasi',
+ '1'
+]);
+
+_Hasync.push([
+ 'Histats.track_hits',
+ ''
+]);
+
+(function(){
+
+ var hs=
+  document.createElement('script');
+
+ hs.type='text/javascript';
+
+ hs.async=true;
+
+ hs.src=
+  ('https:'==
+   document.location.protocol
+   ?'https://'
+   :'http://'
+  )+
+  's10.histats.com/js15_as.js';
+
+ (
+  document.getElementsByTagName('head')[0]||
+  document.getElementsByTagName('body')[0]
+ ).appendChild(hs);
+
+})();
+
+</script>
+
+<noscript>
+
+<a
+ href="/"
+ target="_blank"
+ rel="noopener noreferrer">
+
+  <img
+    src="https://sstatic1.histats.com/0.gif?5043495&101"
+    alt="web tracker"
+    border="0">
+
+</a>
+</noscript>
+<!-- HISTATS END -->
+
+</body>
+</html>
